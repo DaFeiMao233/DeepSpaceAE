@@ -11,6 +11,8 @@
     <ProjectReference Include="../../src/DeepSpaceAE.Core/DeepSpaceAE.Core.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="../DeepSpaceAE.RuntimeTests/manifest.xml" Link="targets/runtime.xml" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../docs/target-build.json;../../assets/game/manifest.xml;../../src/DeepSpaceAE.GameAdapter/DeepSpaceAE.GameAdapter.csproj" Link="targets/%(FileName)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../assets/placeholders/**/*" Link="assets/placeholders/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../assets/game/Localization/*.csv" Link="assets/game/Localization/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../assets/game/Textures/Items/*.png" Link="assets/game/Textures/Items/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />

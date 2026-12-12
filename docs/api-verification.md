@@ -26,11 +26,12 @@ Harmony目标必须是具体方法；不修补抽象GameItem.Destroy。打包前
 游戏指南与APIChanges可辅助定位，但开发中API不自动视为已发布接口。
 编译与PE审计不执行Unity、Harmony、物品副作用或保存读取；这些范围须按[功能用例](functional-cases.md)分别验收。
 
-## 101-Rev5 核验（0.18.1-alpha）
+## 101-Rev5 适配（0.18.2-alpha）
 
 - `ModGameVersion.Current` 返回 `1.0.1.5`，与主菜单标签 `VERSION 101-Rev5` 分开；清单需使用前者。
 - `ItemMultiSelectHandler.ComputeBandItems(Rect)` 不再有 `bandInventory`、`bandWindow` 两个私有字段。原版可跨库存框选；AE 用仍存在的 `pressPosition` 判断框选是否从终端窗口开始，仅在终端选择虚拟物品，在其他窗口保留原版行为。
-- Release 构建、63 项 Harmony 绑定审计和原生 ModScanner 通过。没有声明新能力或改动存档格式；未在 Unity 中验证启用、终端框选或存档重载。
+- [PR #3](https://github.com/Eviadc/DeepSpaceAE/pull/3) 作者报告适配提交 `6824208` 通过 63 项 Harmony 绑定审计、原生扫描及实机测试。0.18.2-alpha 的最终构建仍需在目标游戏中复验。
+- 回归检查：冷启动启用模组，在终端内框选并拖出物品，取消后再从普通库存开始跨窗口框选，确认原版选择与高亮正常。
 
 ## 100-Rev13 核验（0.15.1，2026-11-11）
 

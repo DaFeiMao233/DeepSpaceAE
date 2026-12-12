@@ -24,7 +24,11 @@ internal sealed class TerminalWindowState : MonoBehaviour
         state.window = window; state.store = PlayerStore.Instance; state.owner = terminal; state.ownerId = terminal.GetUniqueID();
         state.store.contentWindowPositions ??= new Dictionary<int, Vector2>();
         state.store.storeUIZoomLevels ??= new Dictionary<string, int>();
-        state.zoom = window.handler.gameObject.AddComponent<TerminalZoom>();
+        // Rev5 treats every StoreUI descendant on the letterbox canvas as panel input.
+        // Keep the zoom component off the grid and header buttons' raycast paths.
+        var zoomHost = new GameObject("AE Terminal Zoom");
+        zoomHost.transform.SetParent(window.rectTransform, false);
+        state.zoom = zoomHost.AddComponent<TerminalZoom>();
         state.zoom.identifier = ZoomId; state.zoom.zoomable = true; state.zoom.zoomRoot = window.rectTransform;
         // Match the native negotiation tablet's 100% -> 50% -> 75% cycle.
         state.zoom.zoomScaleNormal = 1f; state.zoom.zoomScaleAlt = 0.5f; state.zoom.zoomScaleAlt2 = 0.75f;
